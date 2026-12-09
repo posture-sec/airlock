@@ -1,6 +1,6 @@
 # ROADMAP: Airlock
 
-Last updated: 2026-11-25T11:06Z (tasks 9.100 to 9.103: runner specifiers, tooling configs, wasm renames and submodule drift)
+Last updated: 2026-12-09T22:40Z (ci: add the supply-chain malware scan gate)
 
 Roadmap version: 1
 
@@ -496,3 +496,4 @@ rules resolve. | 1.3, 1.7, 0.13 |
 | 2026-10-27 | Drafted `project_structure.md`, `AGENTS.md`, `CLAUDE.md` and this roadmap; red-team revision of `PRD.md`, `ARCHITECTURE.md`, `ARCHITECTURE_ESSENTIALS.md` (v0.2) | 0.2, 0.3 |
 | 2026-10-27 | First drafts of `PRD.md`, `ARCHITECTURE.md`, `ARCHITECTURE_ESSENTIALS.md` | 0.1 |
 | 2026-11-24 00:00 | Close #35, #38, #39 and #40. Detect remote one-shot package runners, classify Vite/Webpack/Jest configs as tooling, distinguish Wasm renames from moves, and report submodule URLs that are missing or leave the canonical host. | 9.100, 9.101, 9.102, 9.103 |
+| 2026-12-09 22:40 | ci: add the supply-chain malware scan gate. It scans every tracked file for the PolinRider indicators (invisible Unicode, decode-and-eval loaders, install-hook droppers, VS Code auto-run tasks, credential harvesting and exfiltration endpoints) plus risky workflow triggers, and runs OSV-Scanner over the lockfiles. The workflow runs on `pull_request` and on `push` to `main` with a read-only token, so a pull request under scan cannot reach secrets. | none ticked |
