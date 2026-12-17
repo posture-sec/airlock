@@ -1,6 +1,6 @@
 # ROADMAP: Airlock
 
-Last updated: 2026-12-16 19:28Z (pin CLI and sync_readme boundary behaviours)
+Last updated: 2026-12-17 09:25Z (pin build_site and bypass_probe boundary behaviours)
 
 Roadmap version: 1
 
@@ -43,7 +43,7 @@ The repository is 100% ready when every task in Phases 0 to 8 is done and every 
 | 6 | Stellar detectors | 0 | 5 | 0% |
 | 7 | Hardening and edge cases | 4 | 13 | 31% |
 | 8 | Release v0.2.0 and community | 2 | 6 | 33% |
-| 9 (backlog) | Backlog | 94 | 107 | 88% |
+| 9 (backlog) | Backlog | 98 | 111 | 88% |
 | **Phases 0 to 8** | **Readiness total** | **46** | **95** | **48%** |
 | Gates | G1 to G10 | 0 | 10 | 0% |
 <!-- PROGRESS:END -->
@@ -382,6 +382,10 @@ families.
 - [x] **9.105** Pin `rules_root` boundary behaviour in `tests/unit/test_cli_rules_root_boundary.py`: packaged rules win, checkout fallback and missing packaged roles file (#219).
 - [x] **9.106** Pin `sync_readme.main` boundary behaviour in `tests/unit/test_sync_readme_main_boundary.py`: zero on success, one on check mismatch and check flag passed through (#217).
 - [x] **9.107** Pin `sync_prose` boundary behaviour in `tests/unit/test_sync_readme_sync_prose_boundary.py`: current text, stale rewrite and missing markers (#215).
+- [x] **9.108** Pin `render_telemetry` boundary behaviour in `tests/unit/test_build_site_render_telemetry_boundary.py`: empty rule set and a representative mixed set (#165).
+- [x] **9.109** Pin `render_json` boundary behaviour in `tests/unit/test_build_site_render_json_boundary.py`: empty rule set and a representative rule with every column (#166).
+- [x] **9.110** Pin `install_script` boundary behaviour in `tests/unit/test_bypass_probe_install_script_boundary.py`: copy and commit, plus overwrite of an existing copy (#178).
+- [x] **9.111** Pin `commit` boundary behaviour in `tests/unit/test_bypass_probe_commit_boundary.py`: staged commit and refusal when there is nothing to commit (#179).
 
 ## 6. Dependency map (critical path)
 
@@ -426,6 +430,7 @@ Newest first. One row per merged change.
 
 | Date (UTC) | Change | Tasks |
 |---|---|---|
+| 2026-12-17 09:25 | Close #165, #166, #178 and #179: add focused boundary tests for `render_telemetry`, `render_json`, `install_script` and `commit`. | 9.108, 9.109, 9.110, 9.111 |
 | 2026-12-16 19:28 | Close #226, #219, #217 and #215: add focused boundary tests for `_add_flags`, `rules_root`, `sync_readme.main` and `sync_prose`. | 9.104, 9.105, 9.106, 9.107 |
 | 2026-11-24 21:06 | Close #16, #17, #23 and #24: compile role globs once per scan, memoise the matcher on pattern and path indices under a fail-closed step budget, keep full normalized evidence for fingerprint identity, and build `detector-error` inside the message budget. The tasks were filed as 9.84 to 9.87 but `main` already owned those IDs and then assigned 9.92 to 9.95 to other work, so they land as 9.96 to 9.99. The roles coverage floor is measured through `tests/unit/test_roles.py` alone, so the four uncovered branches (a truncated MZ header, a repeated memo state, the exhausted budget and `known_roles`) get tests there rather than a lower floor. The 3.12 CI job then hit the suite wall-clock guard by 0.07s at 1517 tests, so the ceiling is re-measured from that run (34.07s on Python 3.12.16) and raised from 34.0 to 36.0, with the measurement recorded in `tests/unit/test_suite_budget.py`. | 9.33, 9.96, 9.97, 9.98, 9.99 |
 | 2026-11-24 20:35 | Close #33, #34, #36 and #37. `pat-secret-dump` excuses only the masked command, so a second secret on the same line is reported. A fetched `pull/<n>/head` followed by a checkout is reported as `pat-ptr-head-checkout`, not just the trigger WARN. `cfg-appended-tail` measures a bounded tail window rather than the final line. `pat-jwt` adds the twenty-ninth rule, and README, the rule-table row count, the test-count markers, `site/` and this file move with it. | 9.92, 9.93, 9.94, 9.95 |
