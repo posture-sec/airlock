@@ -41,8 +41,8 @@ installer does not exist yet.
 
 | | |
 |---|---|
-| Works today | `airlock scan` in console, GitHub-annotation and JSON output, plus a step summary; `airlock manifest add` and `manifest check`; 29 rules across eight code detectors and the pattern engine; <!-- TESTS:COUNT -->1641 tests in CI<!-- /TESTS:COUNT --> |
-| Not built yet | the composite GitHub Action (`action.yml`), the Soroban-side detectors, the build-script and native-binary rules, SARIF output |
+| Works today | `airlock scan` in console, GitHub-annotation, JSON and SARIF output, plus a step summary; `airlock manifest add` and `manifest check`; 29 rules across eight code detectors and the pattern engine; <!-- TESTS:COUNT -->1641 tests in CI<!-- /TESTS:COUNT --> |
+| Not built yet | the composite GitHub Action (`action.yml`), the Soroban-side detectors, the build-script and native-binary rules |
 | Usable now | as a CLI, from a checkout or an installed wheel, on any git repository |
 
 There is no `uses: posture-sec/airlock@…` line to copy into a workflow, and no package index
@@ -194,6 +194,8 @@ Scan the repository you are standing in:
 airlock scan --mode full
 ```
 
+`--format` picks the output: `console` (the default), `github`, `json` or `sarif`. [Report formats](docs/report-formats.md) says who reads each one and what each leaves out.
+
 `--mode full` reads policy from the working tree and says so in the report. The trust models a
 review actually depends on are `--event pull_request --base <sha>` and `--event push --before
 <sha>`, and both need history, so a checkout has to run with `fetch-depth: 0`.
@@ -249,6 +251,7 @@ check: without that, a pull request that deletes the scan step simply never runs
 | [`PRD.md`](PRD.md) | requirements, the seven bypass measurements in Appendix B, open questions |
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | components, data models, the fail-closed table, ADRs, red-team review |
 | [`ARCHITECTURE_ESSENTIALS.md`](ARCHITECTURE_ESSENTIALS.md) | the hard rules, in one screen |
+| [Report formats](docs/report-formats.md) | who reads each output format and what each leaves out, with the [console summary line](docs/report-console.md), [SARIF and suppressed findings](docs/report-sarif.md) and [annotation caps](docs/report-github.md) |
 | [`ROADMAP.md`](ROADMAP.md) | every remaining task, the gates, the changelog |
 | [`project_structure.md`](project_structure.md) | where files go and which way imports point |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | how a change lands here |

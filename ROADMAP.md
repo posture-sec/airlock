@@ -1,6 +1,6 @@
 # ROADMAP: Airlock
 
-Last updated: 2026-12-18T23:59Z (PR #245: task 9.128)
+Last updated: 2026-12-21T08:36Z (issues #139 to #142: tasks 9.137 to 9.140)
 
 Roadmap version: 1
 
@@ -43,7 +43,7 @@ The repository is 100% ready when every task in Phases 0 to 8 is done and every 
 | 6 | Stellar detectors | 0 | 5 | 0% |
 | 7 | Hardening and edge cases | 4 | 13 | 31% |
 | 8 | Release v0.2.0 and community | 2 | 6 | 33% |
-| 9 (backlog) | Backlog | 123 | 136 | 90% |
+| 9 (backlog) | Backlog | 127 | 140 | 91% |
 | **Phases 0 to 8** | **Readiness total** | **46** | **95** | **48%** |
 | Gates | G1 to G10 | 0 | 10 | 0% |
 <!-- PROGRESS:END -->
@@ -415,6 +415,10 @@ families.
 - [x] **9.134** Pin `main` boundary behaviour in `tests/unit/test_roadmap_progress_main_boundary.py`: exit 0 after write and exit 1 on a `--check` mismatch (#200).
 - [x] **9.135** Pin `count_rules` boundary behaviour in `tests/unit/test_sync_readme_count_rules_boundary.py`: missing rules directory fallback and rule count across TOML files (#209).
 - [x] **9.136** Pin `count_families` boundary behaviour in `tests/unit/test_sync_readme_count_families_boundary.py`: missing rules directory and TOML file count (#210).
+- [x] **9.137** Document the four report formats in `docs/report-formats.md`: who reads each, what each leaves out, which outputs hold suppressed findings, and a README link and row for it (#139).
+- [x] **9.138** Document every field of the console summary line, in print order, in `docs/report-console.md`, with the seven-character base prefix, what `none` means and how the printed exit code relates to the process status, using a line from a real run (#140).
+- [x] **9.139** State in `docs/report-sarif.md` that `--format sarif` excludes suppressed findings and `--format json` includes them with `suppressed_by`, and where a reviewer reads the reasons instead (#141).
+- [x] **9.140** Document the per-severity annotation caps, the withheld note and which outputs still hold every finding in `docs/report-github.md` (#142).
 
 ## 6. Dependency map (critical path)
 
@@ -459,6 +463,7 @@ Newest first. One row per merged change.
 
 | Date (UTC) | Change | Tasks |
 |---|---|---|
+| 2026-12-21 08:36 | Close #139, #140, #141 and #142: document the four report formats, the console summary line fields, SARIF's exclusion of suppressed findings and the per-severity annotation caps. | 9.137, 9.138, 9.139, 9.140 |
 | 2026-12-18 18:45 | Close #144: document the evidence fence rule, its floor of three and the attacker-controlled text defence in `docs/report-summary-fencing.md`. | 9.128 |
 | 2026-12-18 12:00 | Close #199, #200, #209 and #210: add focused boundary tests for `replace_block`, `main`, `count_rules` and `count_families` in the scripts. | 9.133, 9.134, 9.135, 9.136 |
 | 2026-12-18 07:41 | Close #232: add a focused boundary test for `_checked_config_path`. | 9.132 |
