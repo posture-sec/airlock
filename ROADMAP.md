@@ -1,6 +1,6 @@
 # ROADMAP: Airlock
 
-Last updated: 2026-12-22T02:00Z (tasks 9.146 to 9.149: #139 to #142; renumber #143-#147 rows)
+Last updated: 2026-12-22T09:00Z (tasks 9.150 to 9.153: #161 to #164)
 
 Roadmap version: 1
 
@@ -43,7 +43,7 @@ The repository is 100% ready when every task in Phases 0 to 8 is done and every 
 | 6 | Stellar detectors | 0 | 5 | 0% |
 | 7 | Hardening and edge cases | 4 | 13 | 31% |
 | 8 | Release v0.2.0 and community | 2 | 6 | 33% |
-| 9 (backlog) | Backlog | 135 | 148 | 91% |
+| 9 (backlog) | Backlog | 139 | 152 | 91% |
 | **Phases 0 to 8** | **Readiness total** | **46** | **95** | **48%** |
 | Gates | G1 to G10 | 0 | 10 | 0% |
 <!-- PROGRESS:END -->
@@ -428,6 +428,11 @@ families.
 - [x] **9.147** Document every field of the console summary line, in print order, in `docs/report-console.md`, with the seven-character base prefix, what `none` means and how the printed exit code relates to the process status, using a line from a real run (#140).
 - [x] **9.148** State in `docs/report-sarif.md` that `--format sarif` excludes suppressed findings and `--format json` includes them with `suppressed_by`, and where a reviewer reads the reasons instead (#141).
 - [x] **9.149** Document the per-severity annotation caps, the withheld note and which outputs still hold every finding in `docs/report-github.md` (#142).
+
+- [x] **9.150** Pin `engine_name` boundary behaviour in `tests/unit/test_build_site_engine_name_boundary.py`: `pattern` is the pattern engine, any other name including the empty string and a case variant is `<name> (code)`, and only the first colon of a `builtin:` prefix is stripped (#161).
+- [x] **9.151** Pin `_article` boundary behaviour in `tests/unit/test_build_site_article_boundary.py`: markup in every rule field is escaped, and a representative rule renders exactly one article with its severity, family, detector, roles and suppressible cells (#162).
+- [x] **9.152** Pin `_tally` boundary behaviour in `tests/unit/test_build_site_tally_boundary.py`: an empty group reads `0 RULES`, and mixed severities follow high, warn, info order with absent severities omitted (#163).
+- [x] **9.153** Pin `render_rules` boundary behaviour in `tests/unit/test_build_site_render_rules_boundary.py`: no rules still renders every family section with a zero tally, rules are grouped under their family in order, and a rule naming an unregistered family is not rendered (#164).
 
 ## 6. Dependency map (critical path)
 

@@ -30,7 +30,7 @@ It is a scanner for a specific attack class, not a general-purpose antivirus.
 <!-- METRICS:START -->
 | Indicator | Value | Source |
 |---|---|---|
-| Test Suite | **1652 passing** | `python -m pytest` |
+| Test Suite | **1660 passing** | `python -m pytest` |
 | Builtin Rules | **30 verified** across 9 families | `rules/builtin` |
 | Runtime Dependencies | **0 external dependencies** | `pyproject.toml` |
 | Scanning Modes | **`full` / `pr` / `diff`** | CLI specification |
@@ -41,7 +41,7 @@ installer does not exist yet.
 
 | | |
 |---|---|
-| Works today | `airlock scan` in console, GitHub-annotation, JSON and SARIF output, plus a step summary; `airlock manifest add` and `manifest check`; 29 rules across eight code detectors and the pattern engine; <!-- TESTS:COUNT -->1652 tests in CI<!-- /TESTS:COUNT --> |
+| Works today | `airlock scan` in console, GitHub-annotation, JSON and SARIF output, plus a step summary; `airlock manifest add` and `manifest check`; 29 rules across eight code detectors and the pattern engine; <!-- TESTS:COUNT -->1660 tests in CI<!-- /TESTS:COUNT --> |
 | Not built yet | the composite GitHub Action (`action.yml`), the Soroban-side detectors, the build-script and native-binary rules |
 | Usable now | as a CLI, from a checkout or an installed wheel, on any git repository |
 
