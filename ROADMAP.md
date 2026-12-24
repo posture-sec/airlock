@@ -1,6 +1,6 @@
 # ROADMAP: Airlock
 
-Last updated: 2026-12-22T09:00Z (tasks 9.150 to 9.153: #161 to #164)
+Last updated: 2026-12-24T10:15Z (tasks 9.154 to 9.157: #167, #168, #227, #228; renumber #161-#164 rows)
 
 Roadmap version: 1
 
@@ -43,7 +43,7 @@ The repository is 100% ready when every task in Phases 0 to 8 is done and every 
 | 6 | Stellar detectors | 0 | 5 | 0% |
 | 7 | Hardening and edge cases | 4 | 13 | 31% |
 | 8 | Release v0.2.0 and community | 2 | 6 | 33% |
-| 9 (backlog) | Backlog | 139 | 152 | 91% |
+| 9 (backlog) | Backlog | 143 | 156 | 92% |
 | **Phases 0 to 8** | **Readiness total** | **46** | **95** | **48%** |
 | Gates | G1 to G10 | 0 | 10 | 0% |
 <!-- PROGRESS:END -->
@@ -433,6 +433,10 @@ families.
 - [x] **9.151** Pin `_article` boundary behaviour in `tests/unit/test_build_site_article_boundary.py`: markup in every rule field is escaped, and a representative rule renders exactly one article with its severity, family, detector, roles and suppressible cells (#162).
 - [x] **9.152** Pin `_tally` boundary behaviour in `tests/unit/test_build_site_tally_boundary.py`: an empty group reads `0 RULES`, and mixed severities follow high, warn, info order with absent severities omitted (#163).
 - [x] **9.153** Pin `render_rules` boundary behaviour in `tests/unit/test_build_site_render_rules_boundary.py`: no rules still renders every family section with a zero tally, rules are grouped under their family in order, and a rule naming an unregistered family is not rendered (#164).
+- [x] **9.154** Pin `_replace` boundary behaviour in `tests/unit/test_build_site_replace_boundary.py`: adjacent markers with an empty body, a representative block swap that keeps the surrounding text, and the refusal of anything but exactly one start and one end (#167).
+- [x] **9.155** Pin `build` boundary behaviour in `tests/unit/test_build_site_build_boundary.py`: the three outputs and the rule count for a copied tree, no writes, determinism, agreement with the committed site, and a missing page or rule directory exits 2 (#168).
+- [x] **9.156** Pin `build_parser` boundary behaviour in `tests/unit/test_cli_build_parser_boundary.py`: the `scan` defaults, every mode and format accepted, input the parser cannot place exits 2, the `manifest` verbs and `--version` (#227).
+- [x] **9.157** Pin `_mode_for` boundary behaviour in `tests/unit/test_cli_mode_for_boundary.py`: neither flag resolves to full, every event maps to its mode, a conflicting `--mode` or an unknown event raises `UsageError` with the exact message (#228).
 
 ## 6. Dependency map (critical path)
 
